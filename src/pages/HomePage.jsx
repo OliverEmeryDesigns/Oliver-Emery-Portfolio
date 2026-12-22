@@ -13,12 +13,14 @@ export default function HomePage() {
   const selected = projects.find((project) => project.id === selectedId) ?? null;
   const highlightId = selectedId ?? hoveredId;
 
-  const clearSelection = useCallback(() => {
+  const clearSelection = useCallback((restoreFocus = false) => {
     setSelectedId(null);
     setHoveredId(null);
-    requestAnimationFrame(() => {
-      lastFocusRef.current?.focus();
-    });
+    if (restoreFocus) {
+      requestAnimationFrame(() => {
+        lastFocusRef.current?.focus();
+      });
+    }
   }, []);
 
   const selectProject = useCallback((id) => {
@@ -33,14 +35,39 @@ export default function HomePage() {
     const onKeyDown = (event) => {
       if (event.key === 'Escape') {
         event.preventDefault();
-        clearSelection();
+        clearSelection(true);
       }
     };
 
-    window.addEventListener('keydown', onKeyDown);
-    closeRef.current?.focus();
+    const onPointerDown = (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (
+        target.closest('.product-card.is-selected') ||
+        target.closest('.project-details') ||
+        target.closest('.project-details__close')
+      ) {
+        return;
+      }
+      event.preventDefault();
+      event.stopPropagation();
+      const swallowClick = (clickEvent) => {
+        clickEvent.preventDefault();
+        clickEvent.stopPropagation();
+      };
+      document.addEventListener('click', swallowClick, { capture: true, once: true });
+      setTimeout(() => document.removeEventListener('click', swallowClick, true), 400);
+      clearSelection(false);
+    };
 
-    return () => window.removeEventListener('keydown', onKeyDown);
+    window.addEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', onPointerDown, true);
+    closeRef.current?.focus({ preventScroll: true });
+
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onPointerDown, true);
+    };
   }, [selectedId, clearSelection]);
 
   return (
@@ -50,17 +77,7 @@ export default function HomePage() {
         <div className="studio-bg__floor" />
       </div>
 
-      {selected && (
-        <button
-          type="button"
-          className="home__dismiss"
-          aria-label="Deselect project"
-          tabIndex={-1}
-          onClick={clearSelection}
-        />
-      )}
-
-      <SiteHeader onReset={selected ? clearSelection : undefined} />
+      <SiteHeader onReset={selected ? () => clearSelection(false) : undefined} />
 
       <main className="home-main">
         <section className="intro" aria-label="Introduction">
@@ -100,7 +117,7 @@ export default function HomePage() {
             {selected && (
               <ProjectDetails
                 project={selected}
-                onClose={clearSelection}
+                onClose={() => clearSelection(false)}
                 closeRef={closeRef}
               />
             )}
