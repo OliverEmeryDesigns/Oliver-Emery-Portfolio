@@ -2068,6 +2068,41 @@ a {
     gap: 8px;
   }
 
+  .gallery__viewport.is-interactive {
+    aspect-ratio: auto;
+    height: auto;
+  }
+
+  .diag-slide {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    padding: 20px 18px 24px;
+    gap: 16px;
+  }
+
+  .diag-slide__info {
+    align-items: center;
+  }
+
+  .diag-slide__lead,
+  .diag-slide__steps,
+  .diag-slide__pointer {
+    display: none;
+  }
+
+  .diag-slide__phone-stage {
+    width: 100%;
+    height: auto;
+  }
+
+  .iphone-frame {
+    width: min(260px, 74vw);
+    height: auto;
+    max-height: none;
+    margin: 0 auto;
+  }
+
   .gallery__thumb-label span:last-child {
     display: none;
   }

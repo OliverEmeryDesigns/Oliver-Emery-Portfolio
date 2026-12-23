@@ -108,7 +108,7 @@ export default function SlideGallery({ slides, projectTitle }) {
       </div>
 
       <div
-        className="gallery__viewport"
+        className={`gallery__viewport${currentSlide.type === 'diagnostic-app' ? ' is-interactive' : ''}`}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
