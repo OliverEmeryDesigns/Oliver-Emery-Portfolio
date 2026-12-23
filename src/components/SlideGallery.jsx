@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import DiagnosticSlide from './DiagnosticSlide';
 
 /**
  * Reusable responsive slide-through gallery for extracted PDF portfolio pages.
@@ -117,22 +118,27 @@ export default function SlideGallery({ slides, projectTitle }) {
         >
           {slides.map((slide, slideIdx) => {
             const isNear = Math.abs(slideIdx - index) <= 1;
+            const slideKey = slide.src ?? `${slide.type}-${slideIdx}`;
             return (
               <figure
-                key={slide.src}
+                key={slideKey}
                 className="gallery__slide"
                 aria-hidden={slideIdx !== index}
               >
-                <img
-                  src={slide.src}
-                  alt={slide.alt}
-                  width="2000"
-                  height="1415"
-                  loading={isNear ? 'eager' : 'lazy'}
-                  decoding="async"
-                  className="gallery__img"
-                  onClick={() => setExpanded(true)}
-                />
+                {slide.type === 'diagnostic-app' ? (
+                  <DiagnosticSlide />
+                ) : (
+                  <img
+                    src={slide.src}
+                    alt={slide.alt}
+                    width="2000"
+                    height="1415"
+                    loading={isNear ? 'eager' : 'lazy'}
+                    decoding="async"
+                    className="gallery__img"
+                    onClick={() => setExpanded(true)}
+                  />
+                )}
               </figure>
             );
           })}
@@ -179,7 +185,7 @@ export default function SlideGallery({ slides, projectTitle }) {
         <div className="gallery__dots" role="tablist" aria-label="Select portfolio page">
           {slides.map((slide, slideIdx) => (
             <button
-              key={slide.src}
+              key={slide.src ?? `${slide.type}-${slideIdx}`}
               type="button"
               role="tab"
               aria-selected={slideIdx === index}
@@ -196,21 +202,28 @@ export default function SlideGallery({ slides, projectTitle }) {
       <div className="gallery__thumbs" aria-label="Page thumbnails">
         {slides.map((slide, slideIdx) => (
           <button
-            key={slide.src}
+            key={slide.src ?? `${slide.type}-${slideIdx}`}
             type="button"
             className={`gallery__thumb${slideIdx === index ? ' is-active' : ''}`}
             aria-label={`Jump to page ${slideIdx + 1}: ${slide.label}`}
             aria-current={slideIdx === index ? 'true' : undefined}
             onClick={() => setIndex(slideIdx)}
           >
-            <img
-              src={slide.src}
-              alt=""
-              width="240"
-              height="170"
-              loading="lazy"
-              decoding="async"
-            />
+            {slide.type === 'diagnostic-app' ? (
+              <div className="gallery__thumb-live" aria-hidden="true">
+                <span className="gallery__thumb-badge">LIVE APP</span>
+                <span className="gallery__thumb-phone" />
+              </div>
+            ) : (
+              <img
+                src={slide.src}
+                alt=""
+                width="240"
+                height="170"
+                loading="lazy"
+                decoding="async"
+              />
+            )}
             <span className="gallery__thumb-label">
               <span>{pad(slideIdx + 1)}</span>
               <span>{slide.label}</span>
@@ -273,11 +286,17 @@ export default function SlideGallery({ slides, projectTitle }) {
                 </svg>
               </button>
 
-              <img
-                src={currentSlide.src}
-                alt={currentSlide.alt}
-                className="lightbox__img"
-              />
+              {currentSlide.type === 'diagnostic-app' ? (
+                <div className="lightbox__interactive">
+                  <DiagnosticSlide />
+                </div>
+              ) : (
+                <img
+                  src={currentSlide.src}
+                  alt={currentSlide.alt}
+                  className="lightbox__img"
+                />
+              )}
 
               <button
                 type="button"

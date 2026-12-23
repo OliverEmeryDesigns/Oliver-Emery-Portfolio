@@ -51,6 +51,11 @@ export const projects = [
         label: 'Exploded View & DFMA',
         alt: 'Amazon Stack Exploded View and Design for Manufacture and Assembly detailing 8 injection moulded parts, draft angle, surface finish, snap-fit and alignment details, BOM £27.20, Target RRP £80, and overall dimensions 100.20 × 134.42 mm.',
       },
+      {
+        type: 'diagnostic-app',
+        label: 'Interactive Diagnostic App',
+        alt: 'Interactive Amazon Stack Diagnostic App prototype running inside an iPhone frame.',
+      },
     ],
   },
   {

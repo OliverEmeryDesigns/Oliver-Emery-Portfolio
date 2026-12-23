@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview --host"
+    "preview": "vite preview --host",
+    "sync-portfolio": "node scripts/sync-portfolio.mjs"
   },
   "dependencies": {
     "react": "^19.1.0",
@@ -15,6 +16,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.5.2",
+    "mupdf": "^1.28.6",
     "qrcode": "^1.5.4",
     "sharp": "^0.35.5",
     "vite": "^6.3.5"
