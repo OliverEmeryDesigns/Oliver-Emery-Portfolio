@@ -1402,14 +1402,35 @@ a {
   overflow-x: hidden;
   background: #121214;
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 212, 0, 0.35) transparent;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+
+.iphone-frame__canvas::-webkit-scrollbar {
+  width: 4px;
+}
+
+.iphone-frame__canvas::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.iphone-frame__canvas::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+
+.iphone-frame__canvas::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
 }
 
 .iphone-frame__canvas .app {
   min-height: 100%;
   max-width: 390px;
   width: 390px;
-  padding-top: 28px;
+  padding-top: 0;
+}
+
+.iphone-frame__canvas .app .header {
+  padding-top: 34px;
 }
 
 .iphone-frame__home-bar {
